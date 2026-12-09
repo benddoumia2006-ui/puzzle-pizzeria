@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUZZLE Pizzeria & Coffee Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--gold:#d9a65b;
+--bg:#11130f;
+--card:#20251c;
+--cream:#f6ead2;
+}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'Cairo',sans-serif;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+position:sticky;
+top:0;
+z-index:10;
+background:#171914;
+border-bottom:1px solid #51452e;
+padding:15px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+color:var(--gold);
+}
+
+.logo small{
+display:block;
+font-size:10px;
+letter-spacing:3px;
+color:white;
+}
+
+nav{
+display:flex;
+gap:20px;
+}
+
+nav a:hover{color:var(--gold)}
+
+button{
+cursor:pointer;
+font-family:inherit;
+}
+
+.lang{
+background:var(--gold);
+border:0;
+padding:9px 18px;
+border-radius:20px;
+font-weight:bold;
+}
+
+.hero{
+min-height:520px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:30px;
+padding:50px 7%;
+}
+
+.hero h1{
+font-size:55px;
+line-height:1.4;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+color:#bbb;
+line-height:2;
+margin:20px 0;
+}
+
+.hero img{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.btn{
+display:inline-block;
+background:var(--gold);
+color:#17130d;
+padding:12px 25px;
+border-radius:10px;
+font-weight:bold;
+margin:5px;
+}
+
+.btn2{
+display:inline-block;
+border:1px solid var(--gold);
+padding:12px 25px;
+border-radius:10px;
+margin:5px;
+}
+
+section{
+padding:65px 7%;
+}
+
+.title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.title h2{
+font-size:35px;
+color:var(--gold);
+}
+
+.title p{color:#aaa;margin-top:10px}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.menu{
+background:#171a14;
+}
+
+.tabs{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:30px;
+}
+
+.tab{
+background:#252a20;
+border:1px solid #675333;
+color:white;
+padding:10px 22px;
+border-radius:30px;
+}
+
+.tab.active{
+background:var(--gold);
+color:black;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.item{
+background:var(--card);
+padding:20px;
+border:1px solid #51452e;
+border-radius:14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.item h3{font-size:17px}
+
+.item p{
+color:#aaa;
+font-size:12px;
+margin-top:5px;
+}
+
+.price{
+color:var(--gold);
+font-weight:900;
+white-space:nowrap;
+}
+
+.note{
+text-align:center;
+color:#aaa;
+margin-top:25px;
+}
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.contact-box{
+background:var(--card);
+padding:30px;
+border-radius:18px;
+border:1px solid #51452e;
+line-height:2.5;
+}
+
+.contact-box h3{
+color:var(--gold);
+margin-bottom:15px;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:0;
+border-radius:15px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#171914;
+color:#aaa;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#20bd65;
+color:white;
+padding:13px 20px;
+border-radius:30px;
+font-weight:bold;
+z-index:20;
+}
+
+@media(max-width:750px){
+
+header{flex-wrap:wrap;gap:15px}
+
+nav{display:none}
+
+.hero{
+grid-template-columns:1fr;
+padding:35px 6%;
+}
+
+.hero h1{font-size:38px}
+
+.hero img{height:280px}
+
+.gallery{grid-template-columns:1fr 1fr}
+
+.gallery img{height:160px}
+
+.menu-grid,.contact{grid-template-columns:1fr}
+
+.item{padding:15px}
+
+.title h2{font-size:28px}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+PUZZLE
+<small>PIZZERIA & COFFEE SHOP</small>
+</div>
+
+<nav>
+<a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<a href="#gallery" data-ar="الصور" data-en="Gallery">الصور</a>
+<a href="#menu" data-ar="القائمة" data-en="Menu">القائمة</a>
+<a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+</nav>
+
+<button class="lang" onclick="changeLang()">EN</button>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+<div>
+<h1 data-ar="مرحبا بكم في <span>PUZZLE</span>"
+data-en="Welcome to <span>PUZZLE</span>">
+مرحبا بكم في <span>PUZZLE</span>
+</h1>
+
+<p data-ar="اكتشفوا عالم البيتزا والأطباق الشهية والحلويات والمشروبات المميزة. تجربة تجمع الذوق والجودة."
+data-en="Discover delicious pizza, fresh dishes, desserts and special drinks. A place where taste meets quality.">
+اكتشفوا عالم البيتزا والأطباق الشهية والحلويات والمشروبات المميزة. تجربة تجمع الذوق والجودة.
+</p>
+
+<a href="#menu" class="btn" data-ar="اكتشف القائمة" data-en="Explore Menu">اكتشف القائمة</a>
+
+<a href="#contact" class="btn2" data-ar="موقعنا" data-en="Our Location">موقعنا</a>
+</div>
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000" alt="Pizza">
+
+</div>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="title">
+<h2 data-ar="معرض الصور" data-en="Our Gallery">معرض الصور</h2>
+<p data-ar="اكتشف بعض أطباقنا ومشروباتنا"
+data-en="Discover our dishes and drinks">
+اكتشف بعض أطباقنا ومشروباتنا
+</p>
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Pizza">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Burger">
+
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Drink">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Pizza">
+
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700" alt="Dessert">
+
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700" alt="Milkshake">
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section class="menu" id="menu">
+
+<div class="title">
+<h2 data-ar="قائمة الطعام" data-en="Our Menu">قائمة الطعام</h2>
+<p data-ar="اختاروا ما يناسب ذوقكم"
+data-en="Choose your favourite">
+اختاروا ما يناسب ذوقكم
+</p>
+</div>
+
+<div class="tabs">
+
+<button class="tab active" onclick="showMenu('pizza',this)">🍕 Pizza</button>
+
+<button class="tab" onclick="showMenu('plates',this)">🍽️ Plates</button>
+
+<button class="tab" onclick="showMenu('sides',this)">🥟 Starters</button>
+
+<button class="tab" onclick="showMenu('drinks',this)">🥤 Drinks</button>
+
+</div>
+
+<div class="menu-grid" id="menuGrid"></div>
+
+<p class="note">
+Normal / Mega — Extra +150 DA
+</p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="title">
+<h2 data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h2>
+</div>
+
+<div class="contact">
+
+<div class="contact-box">
+
+<h3>PUZZLE Pizzeria & Coffee Shop</h3>
+
+<p>📍 El Attaf, Aïn Defla, Algeria</p>
+
+<p>📞 +213 652 69 20 44</p>
+
+<a class="btn" href="tel:+213652692044">Call Now</a>
+
+<a class="btn2" href="https://wa.me/213652692044">WhatsApp</a>
+
+</div>
+
+<iframe
+src="https://maps.google.com/maps?q=Puzzle%20Pizzeria%20El%20Attaf&t=&z=14&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 PUZZLE Pizzeria & Coffee Shop
+</footer>
+
+<a class="whatsapp" href="https://wa.me/213652692044">WhatsApp</a>
+
+<script>
+
+const menus={
+
+pizza:[
+["مارغريتا","Marguerite","300 DA / 1000 DA"],
+["دجاج بالجبن","Chicken Cheese","600 DA / 1800 DA"],
+["موسمان","2 Seasons","550 DA / 1650 DA"],
+["3 مواسم","3 Seasons","600 DA / 1800 DA"],
+["خضروات","Vegetarian","500 DA / 1600 DA"],
+["تونة","Tuna","500 DA / 1600 DA"],
+["لحم بقري","Beef","500 DA / 1500 DA"],
+["مكسيكية","Mexican","650 DA / 1950 DA"]
+],
+
+plates:[
+["دجاج متبل","Poulet Mariné","550 DA"],
+["كريسبي","Crispy","650 DA"],
+["أرابيكا","Arabeca","800 DA"],
+["كامونيا","Camoniya","750 DA"],
+["لحم مفروم","Minced Meat","650 DA"]
+],
+
+sides:[
+["بيتزا مربعة","Pizza Carré","30 DA"],
+["بوراك / بريك","Bourak Brik","50 DA"],
+["بلوف أوزبكي","Uzbek Plov","200 DA"],
+["بطاطا مقلية","French Fries","150 DA"],
+["كاممبير كريسبي","Camembert Crispy","200 DA"],
+["بلوف + ستيك دجاج","Plov + Chicken Steak","500 DA"]
+],
+
+drinks:[
+["ميني","Mini","60 DA"],
+["ليمونادة 1 لتر","Limonade 1L","150 DA"],
+["ماء 0.5 لتر","Water 0.5L","40 DA"],
+["ماء 1.5 لتر","Water 1.5L","50 DA"],
+["علبة مشروب","Canette","100 DA"],
+["كولا 0.5 لتر","Cola 0.5L","100 DA"]
+]
+
+};
+
+let language="ar";
+
+function showMenu(category,button){
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.remove("active");
+});
+
+button.classList.add("active");
+
+let grid=document.getElementById("menuGrid");
+
+grid.innerHTML="";
+
+menus[category].forEach(item=>{
+
+let name=language==="ar"?item[0]:item[1];
+
+grid.innerHTML+=`
+<div class="item">
+<div>
+<h3>${name}</h3>
+</div>
+<div class="price">${item[2]}</div>
+</div>
+`;
+
+});
+
+}
+
+function changeLang(){
+
+language=language==="ar"?"en":"ar";
+
+document.documentElement.lang=language;
+
+document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+document.querySelectorAll("[data-ar]").forEach(el=>{
+el.innerHTML=el.dataset[language];
+});
+
+document.querySelector(".lang").textContent=
+language==="ar"?"EN":"AR";
+
+let active=document.querySelector(".tab.active");
+
+showMenu(
+active.textContent.includes("Pizza")?"pizza":
+active.textContent.includes("Plates")?"plates":
+active.textContent.includes("Starters")?"sides":"drinks",
+active
+);
+
+}
+
+showMenu("pizza",document.querySelector(".tab"));
+
+</script>
+
+</body>
+</html>
